@@ -1,0 +1,22 @@
+function consultarBaseDeDatos() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const numero = Math.floor(Math.random() * 100);
+
+      if (numero % 2 === 0) {
+        resolve("Consulta exitosa con número par: " + numero);
+      } else {
+        reject("Error en la consulta con número impar: " + numero);
+      }
+    }, 3000); 
+  });
+}
+console.log("Inicio...");
+
+consultarBaseDeDatos()
+  .then((mensaje) => {
+    console.log("Éxito:", mensaje);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });

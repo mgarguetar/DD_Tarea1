@@ -1,0 +1,21 @@
+const productos = [
+  { nombre: "Televisor",   precio: 500, categoria: "Electrónica" },
+  { nombre: "Silla",       precio: 100, categoria: "Muebles"     },
+  { nombre: "Laptop",      precio: 800, categoria: "Electrónica" },
+  { nombre: "Mesa",        precio: 200, categoria: "Muebles"     },
+  { nombre: "Auriculares", precio: 150, categoria: "Electrónica" },
+];
+
+const categoria = "Electrónica";
+
+const productosFiltrados = productos.filter(
+  (p) => p.categoria === categoria
+);
+const nombreProd = productosFiltrados.map((p) => p.nombre);
+const precioTotal = productosFiltrados.reduce(
+  (acumulado, p) => acumulado + p.precio,
+  0
+);
+console.log(`Categoría: ${categoria}`);
+console.log("Productos:", nombreProd);
+console.log(`Precio total: $${precioTotal}`);
